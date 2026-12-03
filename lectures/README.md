@@ -13,6 +13,9 @@ These draft decks assume 65-minute classes. Each has an editable Markdown source
 | Physics of nuclear medicine | [Markdown](07_nuclear_medicine_physics.md) | [PDF](07_nuclear_medicine_physics.pdf) |
 | Planar scintigraphy | [Markdown](08_planar_scintigraphy.md) | [PDF](08_planar_scintigraphy.pdf) |
 | Emission computed tomography | [Markdown](09_emission_computed_tomography.md) | [PDF](09_emission_computed_tomography.pdf) |
+| Ultrasound waves and interfaces | [Markdown](10_ultrasound_waves_and_interfaces.md) | [PDF](10_ultrasound_waves_and_interfaces.pdf) |
+| Ultrasound Doppler and beams | [Markdown](11_ultrasound_beams_and_doppler.md) | [PDF](11_ultrasound_beams_and_doppler.pdf) |
+| Ultrasound image formation | [Markdown](12_ultrasound_image_formation.md) | [PDF](12_ultrasound_image_formation.pdf) |
 
 [Instructor guide](instructor_guide.md) contains timing, discussion responses, and teaching-resource suggestions. Instructor notes also appear in the Markdown inside `::: notes` blocks; the student PDFs omit them. References appear at the end of each deck. Exact textbook sections can be assigned once the edition is specified.
 
@@ -85,3 +88,14 @@ Requirements: Python packages from the repository's `requirements.txt`, Pandoc, 
 `theme.tex` supplies the common 16:9 layout and footer: Medical Imaging on the left, UST ECE, ENGR 313 centered, and slide number on the right. Title pages omit dates and meeting numbers. Keep `date: ""` in the Markdown metadata to prevent automatic date insertion. `generate_figures.py` creates scientific simulation figures in `figures/`; it uses no patient data, network downloads, or randomness. These PDF figures are included for portable rebuilding. Logs, numerical verification, TeX intermediates, and review images belong in ignored `build/lectures/`.
 
 The slides are original drafts informed by the linked teaching resources. External images used in the radiography module are credited with their individual licenses. The scientific figures are simplified models, not clinical images. No repository license has been selected.
+
+## Ultrasound module
+
+Three 65-minute decks follow the second-edition Prince and Links sequence: waves and propagation; Doppler followed by beam formation and focusing; then instrumentation and pulse-echo imaging. Each includes numerical examples. The third meeting reserves 25 minutes for the [interface and echo notebook](../notebooks/04_ultrasound_interfaces.ipynb). The [ultrasound instructor guide](ultrasound_instructor_guide.md) includes timing, model assumptions, numerical results, a textbook crosswalk, six added figure placements, and rebuilding instructions.
+
+Regenerate the original ultrasound figures before building the decks:
+
+```bash
+python lectures/generate_ultrasound_figures.py
+python lectures/build_slides.py 10_ultrasound_waves_and_interfaces.md 11_ultrasound_beams_and_doppler.md 12_ultrasound_image_formation.md
+```

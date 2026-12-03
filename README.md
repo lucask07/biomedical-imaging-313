@@ -70,3 +70,15 @@ If controls are absent, wait for **Run all** to finish and rerun the last code c
 - [Jupyter Widgets: Using Interact](https://ipywidgets.readthedocs.io/en/stable/examples/Using%20Interact.html): widget controls and updates on slider release.
 
 The notebook states and derives the particular analytic model used here. No external sample images are included. Choose a repository license before public release; no license choice has been assumed.
+
+## Ultrasound module
+
+The [ultrasound notebook](notebooks/04_ultrasound_interfaces.ipynb) explores acoustic impedance, signed pressure reflection, intensity reflection/transmission, primary echoes from a layer, pulse overlap, attenuation, and an optional reverberation extension. It takes about 25–35 minutes and uses deterministic analytic simulations with no external data. Run all cells in a fresh Colab session. Controls and five investigations accompany the collapsed code.
+
+The three [lecture decks](lectures/README.md) include numerical problems and share the Medical Imaging footer. See the [ultrasound instructor guide](lectures/ultrasound_instructor_guide.md) for 65-minute teaching plans and model assumptions. Homework is maintained separately in the private course directory.
+
+To execute the notebook locally and check its model and widget callbacks:
+
+```bash
+python tools/validate_ultrasound_notebook.py
+```
